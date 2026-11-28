@@ -236,7 +236,7 @@ p5-report:
 .aiws-deploy-production:
   stage: production
   tags: [$AIWS_DEPLOY_TAG]
-  needs: [deploy-staging]
+  needs: [deploy-staging, p5-report]   # 28/11n: lay gate.env (AIWS_GATE, AIWS_RUN_ID) cho Double-Check production
   rules:
     - if: $CI_COMMIT_BRANCH == $AIWS_PROD_BRANCH
       when: manual
